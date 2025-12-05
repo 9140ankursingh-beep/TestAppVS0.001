@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 350px;
+      min-height: 400px;
+      margin: 0;
+      font-family: 'Google Sans', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f8f9fa;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(45deg, #4285f4, #ea4335);
+      border-radius: 12px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 500;
+      color: #202124;
+      margin: 0;
+    }
+
+    .status {
+      font-size: 14px;
+      color: #5f6368;
+      margin: 4px 0 0;
+    }
+
+    .auth-section {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .auth-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #4285f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 500;
+    }
+
+    .user-details {
+      flex: 1;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #202124;
+      margin: 0;
+    }
+
+    .user-email {
+      font-size: 12px;
+      color: #5f6368;
+      margin: 0;
+    }
+
+    .btn {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #3367d6;
+    }
+
+    .btn-outline {
+      background: white;
+      color: #4285f4;
+      border: 1px solid #4285f4;
+    }
+
+    .btn-outline:hover {
+      background: #f8f9fa;
+    }
+
+    .meeting-section {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: #202124;
+      margin: 0 0 12px;
+    }
+
+    .meeting-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .meeting-icon {
+      width: 20px;
+      height: 20px;
+      background: #ea4335;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .meeting-icon.recording {
+      background: #ea4335;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .meeting-text {
+      flex: 1;
+      font-size: 14px;
+      color: #202124;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .control-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .record-btn {
+      background: #ea4335;
+      color: white;
+      border: none;
+    }
+
+    .record-btn:hover {
+      background: #d33b2c;
+    }
+
+    .stop-btn {
+      background: #5f6368;
+      color: white;
+      border: none;
+    }
+
+    .stop-btn:hover {
+      background: #3c4043;
+    }
+
+    .view-btn {
+      background: white;
+      color: #4285f4;
+      border: 1px solid #dadce0;
+    }
+
+    .view-btn:hover {
+      background: #f8f9fa;
+    }
+
+    .actions {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 12px;
+      background: white;
+      color: #202124;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+
+    .action-btn:hover {
+      background: #f8f9fa;
+      border-color: #4285f4;
+    }
+
+    .action-btn:last-child {
+      margin-bottom: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #4285f4;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <div id="content" class="container hidden">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+      </div>
+      <h1 class="title">Meet Recorder</h1>
+      <p class="status" id="status-text">Ready to record</p>
+    </div>
+
+    <!-- Auth Section -->
+    <div id="auth-section" class="auth-section">
+      <div id="auth-status" class="auth-status">
+        <div class="user-info">
+          <div class="avatar" id="user-avatar">?</div>
+          <div class="user-details">
+            <p class="user-name" id="user-name">Not signed in</p>
+            <p class="user-email" id="user-email">Please sign in to continue</p>
+          </div>
+        </div>
+        <button id="auth-btn" class="btn">Sign In</button>
+      </div>
+    </div>
+
+    <!-- Meeting Section -->
+    <div id="meeting-section" class="meeting-section hidden">
+      <h2 class="section-title">Current Meeting</h2>
+      <div class="meeting-info">
+        <div class="meeting-icon" id="meeting-icon">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+            <circle cx="12" cy="12" r="6"/>
+          </svg>
+        </div>
+        <div class="meeting-text" id="meeting-text">No active meeting</div>
+      </div>
+      <div class="controls">
+        <button id="record-btn" class="control-btn record-btn">Start Recording</button>
+        <button id="stop-btn" class="control-btn stop-btn hidden">Stop</button>
+        <button id="view-btn" class="control-btn view-btn">Dashboard</button>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="open-dashboard" class="action-btn">📊 Open Dashboard</button>
+      <button id="settings" class="action-btn">⚙️ Settings</button>
+      <button id="help" class="action-btn">❓ Help & Support</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
